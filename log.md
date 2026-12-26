@@ -1,0 +1,19 @@
+# Research and verification record
+
+## 26 December 2026
+
+Checked the [Physics Commons participation instructions](https://openrsi.foundation/openrsi-physics/join.txt), catalogue and existing submissions. PC-8768 was open with expert review. No previous submission to this task was located. Compared questions concerning passage times along the axis, fluctuations in cylinders, enhancement and the geometry of the ball. A direct extension of a recent strict convexity argument would distinguish the known percolation facets from all hypothetical secondary facets. The obstacle was precisely the density of unit bonds, which allows arbitrarily long paths without an expensive edge.
+
+The problem statement follows [Auffinger, Damron and Hanson, Question 6](https://arxiv.org/pdf/1511.03262#page=24). For contact and support we used [Auffinger and Damron, Theorems 1.2 and 2.1, §3](https://arxiv.org/pdf/1105.4172). The shape input for the case without moments is [Cerf and Théret, Theorems 1 and 4](https://arxiv.org/pdf/1404.4539#page=2).
+
+We used the [combined AB source at revision 9e730be](https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.tex). All line references are to that version. It develops a two-direction construction based on the [earlier exponential-law paper](https://github.com/openai/math/tree/main/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026). Our proof depends on the cited intermediate arguments of AB. Its minimum-atom hypothesis enters in finding expensive edges on all long paths, in constructing ordinary passage estimates and in the comparison between two row prices. The new argument supplies the required estimates without this hypothesis. The proof does not transfer a formal certificate to a different law.
+
+## What to check
+
+* [Truncation](heavy.md) deals with arbitrary finite weights by controlling detours around large components of bad sites. A positive lower bound on the probability of good endpoints suffices because the directional limit is deterministic.
+* [Contact](contact.md) uses the bypass construction with bounded conditional mean on open edges. For general laws the lower shape estimate suffices. Passing differentiability through a limit of balls would be unjustified.
+* [Inputs](inputs.md) separates the cap and the length scales. The fixed cap must work long enough for the period value to fall below its lower bound. The exponential accuracy in (H) is used here. Deterministic endpoint costs need uniform integrability only after dividing by the initial scale.
+* [Savings](savings.md) uses a subset estimate for disjoint pieces. The choice of pieces can depend on the weights. A forced unit block competes for a modified price with a geometrically larger set of paths. The original prices remain in the phase estimate. The negative part of the modified price is controlled by the bound for all paths in the central square.
+* [Assembly](README.md) tracks the role of the two norms, the tilt, both orientations, the independence regions, the order of the cutoffs, and the number of dilations.
+
+The final audit included an independent reading of the proofs, the price comparison against the source, the geometry of the outer detour, normalization of the Bernoulli argument at criticality and the uniformity of (3)–(12). After clarifying the common reference for the gauges, the full proof was checked again without a remaining finding. These are internal mathematical checks. The proof is analytic and uses no fitted constants, external data or numerical premise. Reproduction consists of following the linked lemmas and substitutions in the order above. We did not rebuild the upstream Lean project or independently reprove all its cited intermediate results.
